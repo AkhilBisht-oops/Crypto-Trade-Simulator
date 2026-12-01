@@ -11,6 +11,7 @@ A full-stack, real-time cryptocurrency paper trading simulator built with Node.j
 - **Trading Engine**: BUY and SELL virtual crypto with atomic operations using Prisma transactions, automatic avg-buy-price updates, and validation checks.
 - **Watchlist**: Track custom symbols in real-time with responsive UI indicators.
 - **Portfolio & Leaderboard**: Visual performance charts using Recharts, live P&L calculators, and a global leader rank.
+- **Portfolio explanations** summarize the largest crypto holding, unrealized P&L, and the impact of a hypothetical 5% drop. Click **Explain my portfolio** on the Portfolio page to take a snapshot.
 
 ---
 
@@ -54,6 +55,7 @@ A full-stack, real-time cryptocurrency paper trading simulator built with Node.j
    cp .env.example .env
    ```
 3. Update the database URL configuration in `.env` to match your local PostgreSQL credentials.
+   To enable AI explanations, set `OPENAI_API_KEY` in the server environment and restart the backend. `OPENAI_MODEL` defaults to `gpt-4o-mini`. Each click for an invested account sends only the largest coin, its allocation, combined unrealized P&L, and the calculated scenario to OpenAI. Cash-only accounts, missing keys, and provider failures receive a locally calculated summary.
 4. Install dependencies:
    ```bash
    npm install
@@ -98,6 +100,7 @@ A full-stack, real-time cryptocurrency paper trading simulator built with Node.j
 | **POST** | `/api/trades` | Execute market BUY or SELL order | Yes |
 | **GET** | `/api/trades/history` | Paginated trading transactions history | Yes |
 | **GET** | `/api/portfolio` | Retrieve current assets, valuation & live P&L | Yes |
+| **POST** | `/api/portfolio/explain` | Explain the signed-in user's snapshot (6 requests per minute per user per server instance) | Yes |
 | **GET** | `/api/portfolio/leaderboard` | View top global traders rank list | No |
 | **GET** | `/api/watchlist` | Retrieve user watchlist coins | Yes |
 | **POST** | `/api/watchlist` | Add a crypto to user watchlist | Yes |

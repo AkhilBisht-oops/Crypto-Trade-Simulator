@@ -34,6 +34,8 @@ const config = {
   jwtSecret: process.env.JWT_SECRET || 'fallback_secret_key',
   corsOrigin: parseCorsOrigin(),
   nodeEnv: process.env.NODE_ENV || 'development',
+  openaiApiKey: process.env.OPENAI_API_KEY || '',
+  openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
   binanceWsUrl: process.env.BINANCE_WS_URL || 'wss://stream.binance.com:9443/ws',
   supportedSymbols: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT', 'DOTUSDT'],
   initialBalance: 10000,
