@@ -1,4 +1,5 @@
 const { portfolioService } = require('../services/portfolio.service');
+const { explainPortfolio } = require('../services/portfolioExplanation.service');
 
 class PortfolioController {
   async getPortfolio(req, res) {
@@ -8,6 +9,16 @@ class PortfolioController {
       res.status(200).json({ success: true, data: portfolio });
     } catch (error) {
       res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  async explain(req, res) {
+    try {
+      const portfolio = await portfolioService.getPortfolio(req.user.userId);
+      const data = await explainPortfolio(portfolio);
+      res.json({ success: true, data });
+    } catch {
+      res.status(500).json({ success: false, error: 'Could not load your portfolio for an explanation.' });
     }
   }
 
