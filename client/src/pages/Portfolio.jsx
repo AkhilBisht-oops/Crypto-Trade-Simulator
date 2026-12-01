@@ -34,7 +34,7 @@ export default function Portfolio() {
       </div>
 
       {error && <p role="alert" className="text-sm" style={{ color: 'var(--danger)' }}>{error}</p>}
-      <div role="status" aria-live="polite" className="empty:hidden">
+      <div role="status" aria-live="polite" className="empty:sr-only">
         {result && (
           <section className="glass-card p-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
