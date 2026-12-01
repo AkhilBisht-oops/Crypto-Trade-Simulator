@@ -1,6 +1,22 @@
 const { config } = require('../config');
 const { formatCurrency, roundToDecimals } = require('../utils/helpers');
 
+// Shared by all accounts on this server. Reserve before awaiting the provider
+// so simultaneous clicks cannot consume the last available call twice.
+let budgetDate;
+let callsToday = 0;
+
+function reserveAiCall(snapshotAt) {
+  const utcDate = snapshotAt.slice(0, 10);
+  if (utcDate !== budgetDate) {
+    budgetDate = utcDate;
+    callsToday = 0;
+  }
+  if (callsToday >= config.openaiDailyLimit) return false;
+  callsToday += 1;
+  return true;
+}
+
 async function explainPortfolio(portfolio) {
   const snapshotAt = new Date().toISOString();
   if (!portfolio.holdings.length) {
@@ -23,7 +39,7 @@ async function explainPortfolio(portfolio) {
     source: 'calculated',
     explanation: `${coin} makes up about ${allocationPct}% of your account, and your open holdings have a combined unrealized P&L of ${formatCurrency(portfolio.totalPnl)}. If ${coin} fell 5% and other prices stayed flat, your account value would drop by about ${accountDropPct}%.`,
   };
-  if (!config.openaiApiKey) return fallback;
+  if (!config.openaiApiKey || !reserveAiCall(snapshotAt)) return fallback;
 
   const facts = {
     largestHolding: coin,

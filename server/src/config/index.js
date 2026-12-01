@@ -36,6 +36,7 @@ const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   openaiApiKey: process.env.OPENAI_API_KEY || '',
   openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+  openaiDailyLimit: /^\d+$/.test(process.env.OPENAI_DAILY_LIMIT) ? Number(process.env.OPENAI_DAILY_LIMIT) : 100,
   binanceWsUrl: process.env.BINANCE_WS_URL || 'wss://stream.binance.com:9443/ws',
   supportedSymbols: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT', 'DOTUSDT'],
   initialBalance: 10000,

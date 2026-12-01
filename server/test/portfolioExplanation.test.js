@@ -67,6 +67,17 @@ test('missing keys and unavailable AI return the same calculated snapshot', asyn
   assert.equal(unavailable.explanation, local.explanation);
 });
 
+test('exhausting the shared provider budget keeps calculated summaries available', async (t) => {
+  useKey(t, 'test');
+  const previousLimit = config.openaiDailyLimit;
+  config.openaiDailyLimit = 0;
+  t.after(() => { config.openaiDailyLimit = previousLimit; });
+  const fetch = t.mock.method(global, 'fetch');
+  const result = await explainPortfolio(portfolio);
+  assert.equal(result.source, 'calculated');
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
 test('the explanation route uses the signed-in account and ignores client-supplied portfolio data', async (t) => {
   const lookup = t.mock.method(portfolioService, 'getPortfolio', async () => ({ holdings: [], cashBalance: 42 }));
   const app = express();

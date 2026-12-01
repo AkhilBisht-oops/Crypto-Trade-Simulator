@@ -56,6 +56,7 @@ A full-stack, real-time cryptocurrency paper trading simulator built with Node.j
    ```
 3. Update the database URL configuration in `.env` to match your local PostgreSQL credentials.
    To enable AI explanations, set `OPENAI_API_KEY` in the server environment and restart the backend. `OPENAI_MODEL` defaults to `gpt-4o-mini`. Each click for an invested account sends only the largest coin, its allocation, combined unrealized P&L, and the calculated scenario to OpenAI. Cash-only accounts, missing keys, and provider failures receive a locally calculated summary.
+   `OPENAI_DAILY_LIMIT` defaults to 100 provider requests across all accounts per server process. The counter resets at midnight UTC or on process restart. Once the limit is reached, players receive the calculated summary.
 4. Install dependencies:
    ```bash
    npm install
