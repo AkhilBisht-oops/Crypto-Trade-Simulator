@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-08-27T19:25:50.036Z",
+  "metrics": {
+    "maxConcurrentClients": 1000,
+    "avgLatencyMs": 78.5,
+    "p95LatencyMs": 146,
+    "p99LatencyMs": 1227,
+    "peakWsThroughput": 1031,
+    "connectionStabilityPercent": 100,
+    "peakCpuPercent": 9.9,
+    "peakMemoryMB": 99.4,
+    "peakHttpThroughputRps": 2789,
+    "httpTotalRequests": 1750,
+    "redisImprovementPercent": 0.2,
+    "redisAvgMs": 4.47,
+    "noRedisAvgMs": 4.48,
+    "inconsistentTransactions": 0,
+    "totalTradesAttempted": 100,
+    "pnlAccuracyPercent": 100
+  },
+  "resumeLine": "Load-tested crypto trading engine: 1,000 concurrent WebSocket clients, 78.5ms avg latency, P95: 146ms, 1,031 updates/sec, 0.2% Redis improvement, 100% P&L accuracy, 0 inconsistent DB transactions",
+  "benchmarksRun": {
+    "websocket": true,
+    "http": true,
+    "redis": true,
+    "consistency": true,
+    "pnl": true
+  }
+}

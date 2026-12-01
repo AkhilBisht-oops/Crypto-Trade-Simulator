@@ -1,0 +1,31 @@
+{
+  "benchmark": "pnl_accuracy",
+  "timestamp": "2026-08-27T19:25:48.017Z",
+  "tests": [
+    {
+      "test": "single_buy_pnl_formula",
+      "symbol": "BTCUSDT",
+      "passed": true
+    },
+    {
+      "test": "weighted_avg_quantity",
+      "symbol": "BTCUSDT",
+      "passed": true
+    },
+    {
+      "test": "partial_sell_qty",
+      "symbol": "BTCUSDT",
+      "passed": true
+    },
+    {
+      "test": "multi_asset_totals",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "totalTests": 4,
+    "passed": 4,
+    "failed": 0,
+    "accuracyPercent": 100
+  }
+}

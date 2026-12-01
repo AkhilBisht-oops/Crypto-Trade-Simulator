@@ -39,6 +39,13 @@ app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/watchlist', watchlistRoutes);
 app.use('/api/prices', priceRoutes);
 
+// Benchmark routes (only when BENCHMARK_MODE=true)
+if (process.env.BENCHMARK_MODE === 'true') {
+  const benchmarkRoutes = require('./routes/benchmark.routes');
+  app.use('/api/benchmark', benchmarkRoutes);
+  console.log('[Benchmark] Benchmark routes enabled');
+}
+
 // Error handling
 app.use(notFound);
 app.use(errorHandler);

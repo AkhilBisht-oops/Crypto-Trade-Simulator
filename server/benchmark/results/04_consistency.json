@@ -1,0 +1,33 @@
+{
+  "benchmark": "trade_consistency",
+  "timestamp": "2026-08-27T19:25:43.546Z",
+  "config": {
+    "concurrentTrades": 100,
+    "symbol": "SOLUSDT",
+    "quantity": 0.1,
+    "initialBalance": 10000
+  },
+  "buys": {
+    "attempted": 100,
+    "succeeded": 100,
+    "failed": 0,
+    "errors": []
+  },
+  "verification": {
+    "balanceConsistent": true,
+    "holdingsConsistent": true,
+    "balanceNegative": false,
+    "duplicatesDetected": 0,
+    "tradeCountMatch": true,
+    "expectedBalance": 8217.000000000002,
+    "actualBalance": 8217.000000000007,
+    "balanceDiff": 5.4569682106375694e-12,
+    "expectedQuantity": 10,
+    "actualQuantity": 9.99999999999998
+  },
+  "summary": {
+    "inconsistentTransactions": 0,
+    "totalTradesAttempted": 100,
+    "successfulTrades": 100
+  }
+}

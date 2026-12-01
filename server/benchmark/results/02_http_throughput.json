@@ -1,0 +1,211 @@
+{
+  "benchmark": "http_throughput",
+  "timestamp": "2026-08-27T19:25:35.073Z",
+  "phases": [
+    {
+      "concurrency": 50,
+      "endpoints": [
+        {
+          "endpoint": "GET /api/prices",
+          "concurrency": 50,
+          "avgLatencyMs": 31.05,
+          "p95LatencyMs": 40.78,
+          "p99LatencyMs": 41.55,
+          "throughputRps": 1205,
+          "successCount": 50,
+          "failCount": 0,
+          "totalRequests": 50
+        },
+        {
+          "endpoint": "GET /api/prices/:symbol",
+          "concurrency": 50,
+          "avgLatencyMs": 17.05,
+          "p95LatencyMs": 28.13,
+          "p99LatencyMs": 29.14,
+          "throughputRps": 1718,
+          "successCount": 50,
+          "failCount": 0,
+          "totalRequests": 50
+        },
+        {
+          "endpoint": "GET /api/portfolio",
+          "concurrency": 50,
+          "avgLatencyMs": 102.51,
+          "p95LatencyMs": 110.04,
+          "p99LatencyMs": 112.14,
+          "throughputRps": 453,
+          "successCount": 50,
+          "failCount": 0,
+          "totalRequests": 50
+        },
+        {
+          "endpoint": "GET /api/trades/history",
+          "concurrency": 50,
+          "avgLatencyMs": 89.06,
+          "p95LatencyMs": 92.38,
+          "p99LatencyMs": 92.69,
+          "throughputRps": 540,
+          "successCount": 50,
+          "failCount": 0,
+          "totalRequests": 50
+        },
+        {
+          "endpoint": "POST /api/trades (BUY)",
+          "concurrency": 50,
+          "avgLatencyMs": 143.56,
+          "p95LatencyMs": 174.41,
+          "p99LatencyMs": 175.81,
+          "throughputRps": 284,
+          "successCount": 50,
+          "failCount": 0,
+          "totalRequests": 50
+        }
+      ],
+      "serverMetrics": {
+        "cpuUser": 11234000,
+        "cpuSystem": 4296000,
+        "memoryRssMB": 102.2,
+        "heapUsedMB": 23.2
+      }
+    },
+    {
+      "concurrency": 100,
+      "endpoints": [
+        {
+          "endpoint": "GET /api/prices",
+          "concurrency": 100,
+          "avgLatencyMs": 48.2,
+          "p95LatencyMs": 54.15,
+          "p99LatencyMs": 54.64,
+          "throughputRps": 1816,
+          "successCount": 100,
+          "failCount": 0,
+          "totalRequests": 100
+        },
+        {
+          "endpoint": "GET /api/prices/:symbol",
+          "concurrency": 100,
+          "avgLatencyMs": 24.76,
+          "p95LatencyMs": 40.48,
+          "p99LatencyMs": 42,
+          "throughputRps": 2361,
+          "successCount": 100,
+          "failCount": 0,
+          "totalRequests": 100
+        },
+        {
+          "endpoint": "GET /api/portfolio",
+          "concurrency": 100,
+          "avgLatencyMs": 178.49,
+          "p95LatencyMs": 192.03,
+          "p99LatencyMs": 193.33,
+          "throughputRps": 516,
+          "successCount": 100,
+          "failCount": 0,
+          "totalRequests": 100
+        },
+        {
+          "endpoint": "GET /api/trades/history",
+          "concurrency": 100,
+          "avgLatencyMs": 221.57,
+          "p95LatencyMs": 238,
+          "p99LatencyMs": 239.35,
+          "throughputRps": 417,
+          "successCount": 100,
+          "failCount": 0,
+          "totalRequests": 100
+        },
+        {
+          "endpoint": "POST /api/trades (BUY)",
+          "concurrency": 100,
+          "avgLatencyMs": 232.05,
+          "p95LatencyMs": 302.3,
+          "p99LatencyMs": 303.89,
+          "throughputRps": 329,
+          "successCount": 100,
+          "failCount": 0,
+          "totalRequests": 100
+        }
+      ],
+      "serverMetrics": {
+        "cpuUser": 12484000,
+        "cpuSystem": 4703000,
+        "memoryRssMB": 118.3,
+        "heapUsedMB": 34.5
+      }
+    },
+    {
+      "concurrency": 200,
+      "endpoints": [
+        {
+          "endpoint": "GET /api/prices",
+          "concurrency": 200,
+          "avgLatencyMs": 85.31,
+          "p95LatencyMs": 96.07,
+          "p99LatencyMs": 98.49,
+          "throughputRps": 2015,
+          "successCount": 200,
+          "failCount": 0,
+          "totalRequests": 200
+        },
+        {
+          "endpoint": "GET /api/prices/:symbol",
+          "concurrency": 200,
+          "avgLatencyMs": 42.2,
+          "p95LatencyMs": 70.33,
+          "p99LatencyMs": 71.49,
+          "throughputRps": 2789,
+          "successCount": 200,
+          "failCount": 0,
+          "totalRequests": 200
+        },
+        {
+          "endpoint": "GET /api/portfolio",
+          "concurrency": 200,
+          "avgLatencyMs": 312.13,
+          "p95LatencyMs": 338.42,
+          "p99LatencyMs": 340.77,
+          "throughputRps": 586,
+          "successCount": 200,
+          "failCount": 0,
+          "totalRequests": 200
+        },
+        {
+          "endpoint": "GET /api/trades/history",
+          "concurrency": 200,
+          "avgLatencyMs": 343.26,
+          "p95LatencyMs": 373.46,
+          "p99LatencyMs": 375,
+          "throughputRps": 533,
+          "successCount": 200,
+          "failCount": 0,
+          "totalRequests": 200
+        },
+        {
+          "endpoint": "POST /api/trades (BUY)",
+          "concurrency": 200,
+          "avgLatencyMs": 396.97,
+          "p95LatencyMs": 536.67,
+          "p99LatencyMs": 543.35,
+          "throughputRps": 368,
+          "successCount": 200,
+          "failCount": 0,
+          "totalRequests": 200
+        }
+      ],
+      "serverMetrics": {
+        "cpuUser": 14421000,
+        "cpuSystem": 5218000,
+        "memoryRssMB": 118.3,
+        "heapUsedMB": 27.1
+      }
+    }
+  ],
+  "summary": {
+    "totalRequests": 1750,
+    "totalSuccess": 1750,
+    "totalFailed": 0,
+    "peakThroughputRps": 2789,
+    "peakMemoryMB": 118.3
+  }
+}

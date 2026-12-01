@@ -11,7 +11,13 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:push": "prisma db push",
     "prisma:studio": "prisma studio",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "benchmark": "node benchmark/run.js",
+    "benchmark:ws": "node benchmark/01_websocket_load.js",
+    "benchmark:http": "node benchmark/02_http_throughput.js",
+    "benchmark:redis": "node benchmark/03_redis_comparison.js",
+    "benchmark:consistency": "node benchmark/04_trade_consistency.js",
+    "benchmark:pnl": "node benchmark/05_pnl_accuracy.js"
   },
   "dependencies": {
     "@prisma/client": "^6.8.0",
@@ -26,6 +32,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "prisma": "^6.8.0"
+    "prisma": "^6.8.0",
+    "socket.io-client": "^4.8.3"
   }
 }
